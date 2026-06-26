@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WearrWise</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <style>
+        .clothCard {
+            display: flex;
+            gap: 10px;
+        }
+
+        .deleteBtn {
+            padding: 2px;
+            color: white;
+            background-color: red;
+        }
+    </style>
+    <header>
+        <h1 class="text-3xl font-bold">WearrWise</h1>
+        <label>Type:</label>
+        <select name="itemType" id="itemType">
+            <option value="tops">Tops</option>
+            <option value="jeans">Jeans</option>
+            <option value="kurti">Kurti</option>
+            <option value="tshirt">TShirt</option>
+            <option value="shirt">Shirt</option>
+            <option value="skirt">Skirt</option>
+        </select>
+
+        <label>Color:</label>
+        <select name="itemColor" id="itemColor">
+            <option value="black">Black</option>
+            <option value="blue">Blue</option>
+            <option value="pink">Pink</option>
+            <option value="yellow">Yellow</option>
+            <option value="orange">Orange</option>
+            <option value="white">White</option>
+        </select>
+        <button class="p-2 bg-black text-white rounded-md" onclick="addCloth()">Add to Wadrobe</button>
+
+        <div id="clothList">
+
+        </div>
+    </header>
+
+    <script>
+        var clothes = [];
+        function addCloth() {
+            const itemType = document.getElementById("itemType").value;
+            const itemColor = document.getElementById("itemColor").value;
+
+            if (itemType === '' || itemColor === '') {
+                alert("please choose something");
+                return;
+            }
+
+            clothes.push({
+                id: Date.now(),
+                type: itemType,
+                color: itemColor
+            })
+
+            console.log(clothes);
+            updateCloth();
+        }
+
+        function updateCloth() {
+
+            const clothList = document.getElementById("clothList");
+
+            clothList.innerHTML = "";
+            if (clothes.length === 0) {
+                clothList.textContent = "No clothes added";
+                return;
+            }
+
+            for (let c of clothes) {
+                const clothCard = document.createElement("div");
+                clothCard.className = "clothCard";
+                const cType = document.createElement("p");
+                cType.textContent = c.type;
+                console.log("Ctype:" + cType);
+                const cColor = document.createElement("p");
+                cColor.textContent = c.color;
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                const id = c.id;
+                deleteBtn.onclick = () => deleteCloth(id);
+                deleteBtn.className = "deleteBtn";
+                clothCard.appendChild(cType);
+                clothCard.appendChild(cColor);
+                clothCard.appendChild(deleteBtn);
+                clothList.appendChild(clothCard);
+            }
+
+        }
+
+        function deleteCloth(id) {
+            clothes = clothes.filter(x => x.id != id);
+            updateCloth();
+
+        }
+    </script>
+</body>
+
+</html>
